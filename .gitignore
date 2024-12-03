@@ -1,0 +1,14 @@
+# Build directories for the CMake presets.
+/build/
+
+# Local CMake presets.
+CMakeUserPresets.json
+
+# The archive that `just tar` makes.
+/*.tar.gz
+
+# Files from editors and operating systems.
+.DS_Store
+.idea/
+.vscode/
+*.swp

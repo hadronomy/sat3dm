@@ -1,0 +1,26 @@
+dir_path := justfile_directory()
+dir_name := file_name(justfile_directory())
+
+# Select a preset on the command line with a command such as
+# `just preset=debug test`.
+preset := "release"
+
+_default:
+    @just --list --unsorted
+
+# Configure the preset if it has no build directory. Then build it.
+build *ARGS:
+    @test -f build/{{preset}}/build.ninja || cmake --preset {{preset}}
+    @cmake --build --preset {{preset}} {{ARGS}}
+
+# Format the C++ files of the project.
+format:
+    find src include tests -type f \( -name '*.h' -o -name '*.cc' \) -print0 | xargs -0 "${CLANG_FORMAT:-clang-format}" -i
+
+# Find formatting errors without changing the files.
+format-check:
+    find src include tests -type f \( -name '*.h' -o -name '*.cc' \) -print0 | xargs -0 "${CLANG_FORMAT:-clang-format}" --dry-run --Werror
+
+# Remove the build files of the preset.
+clean:
+    cmake --build --preset {{preset}} --target clean
