@@ -1,0 +1,7 @@
+[tools]
+cmake = "latest"
+just = "latest"
+ninja = "latest"
+
+# Install a C++ compiler with the system package manager.
+# See README.md for the build requirements.
