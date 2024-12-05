@@ -1,10 +1,18 @@
 add_library(core STATIC)
 target_sources(core
   PRIVATE
+    diagnostics/diagnostic.cc
+    diagnostics/render.cc
+    diagnostics/source.cc
     sat/formula.cc
+    terminal/capabilities.cc
   PUBLIC
     FILE_SET HEADERS
     BASE_DIRS ${PROJECT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}
     FILES
+      ${PROJECT_SOURCE_DIR}/include/diagnostics/diagnostic.h
+      ${PROJECT_SOURCE_DIR}/include/diagnostics/render.h
+      ${PROJECT_SOURCE_DIR}/include/diagnostics/source.h
       ${PROJECT_SOURCE_DIR}/include/sat/formula.h
+      terminal/capabilities.h
 )
