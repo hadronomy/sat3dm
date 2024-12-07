@@ -13,6 +13,10 @@ build *ARGS:
     @test -f build/{{preset}}/build.ninja || cmake --preset {{preset}}
     @cmake --build --preset {{preset}} {{ARGS}}
 
+# Build and run the tests. Pass CTest arguments such as `just test -L domain`.
+test *ARGS: build
+    @ctest --preset {{preset}} {{ARGS}}
+
 # Format the C++ files of the project.
 format:
     find src include tests -type f \( -name '*.h' -o -name '*.cc' \) -print0 | xargs -0 "${CLANG_FORMAT:-clang-format}" -i
