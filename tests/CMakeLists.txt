@@ -10,6 +10,8 @@ function(sat3dm_add_test_suite name)
 endfunction()
 
 sat3dm_add_test_suite(domain
-  SOURCES sat_tests.cc
+  SOURCES
+    dm_tests.cc
+    sat_tests.cc
   LIBRARIES core
 )
