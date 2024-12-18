@@ -6,6 +6,7 @@ target_sources(core
     diagnostics/source.cc
     dm/instance.cc
     dm/solve.cc
+    reduce/layout.cc
     sat/dimacs.cc
     sat/formula.cc
     terminal/capabilities.cc
@@ -18,6 +19,7 @@ target_sources(core
       ${PROJECT_SOURCE_DIR}/include/diagnostics/source.h
       ${PROJECT_SOURCE_DIR}/include/dm/instance.h
       ${PROJECT_SOURCE_DIR}/include/dm/solve.h
+      ${PROJECT_SOURCE_DIR}/include/reduce/layout.h
       ${PROJECT_SOURCE_DIR}/include/sat/dimacs.h
       ${PROJECT_SOURCE_DIR}/include/sat/formula.h
       terminal/capabilities.h
