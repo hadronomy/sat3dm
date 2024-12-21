@@ -12,6 +12,7 @@ endfunction()
 sat3dm_add_test_suite(domain
   SOURCES
     dm_tests.cc
+    reduce_tests.cc
     sat_tests.cc
   LIBRARIES core
 )
