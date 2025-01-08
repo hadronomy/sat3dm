@@ -16,3 +16,8 @@ sat3dm_add_test_suite(domain
     sat_tests.cc
   LIBRARIES core
 )
+
+sat3dm_add_test_suite(presentation
+  SOURCES presentation_tests.cc
+  LIBRARIES presentation
+)

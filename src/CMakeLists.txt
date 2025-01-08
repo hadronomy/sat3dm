@@ -26,3 +26,14 @@ target_sources(core
       ${PROJECT_SOURCE_DIR}/include/sat/formula.h
       terminal/capabilities.h
 )
+
+add_library(presentation STATIC)
+target_link_libraries(presentation PUBLIC core)
+target_sources(presentation
+  PRIVATE
+    terminal/style.cc
+  PUBLIC
+    FILE_SET HEADERS
+    FILES
+      terminal/style.h
+)
