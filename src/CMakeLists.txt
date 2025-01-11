@@ -27,13 +27,16 @@ target_sources(core
       terminal/capabilities.h
 )
 
+# Keep the text of the reduction and matching with the terminal styles.
 add_library(presentation STATIC)
 target_link_libraries(presentation PUBLIC core)
 target_sources(presentation
   PRIVATE
+    reduce/render.cc
     terminal/style.cc
   PUBLIC
     FILE_SET HEADERS
     FILES
+      reduce/render.h
       terminal/style.h
 )
