@@ -17,6 +17,11 @@ build *ARGS:
 test *ARGS: build
     @ctest --preset {{preset}} {{ARGS}}
 
+# Build and run sat3dm from the directory in which you run just.
+run *ARGS:
+    @just preset={{preset}} build -- --quiet
+    @cd {{invocation_directory()}} && {{dir_path}}/build/{{preset}}/bin/sat3dm {{ARGS}}
+
 # Format the C++ files of the project.
 format:
     find src include tests -type f \( -name '*.h' -o -name '*.cc' \) -print0 | xargs -0 "${CLANG_FORMAT:-clang-format}" -i

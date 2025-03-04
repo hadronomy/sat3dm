@@ -1,3 +1,5 @@
+# Keep the reduction, DIMACS parsing, and diagnostics in the core library
+# so callers can use them independently of the CLI.
 add_library(core STATIC)
 target_sources(core
   PRIVATE
@@ -40,3 +42,31 @@ target_sources(presentation
       reduce/render.h
       terminal/style.h
 )
+
+add_library(cli STATIC)
+target_link_libraries(cli PUBLIC presentation CLI11::CLI11)
+target_compile_definitions(cli
+  PRIVATE
+    SAT3DM_VERSION="${PROJECT_VERSION}"
+    SAT3DM_HOMEPAGE="${PROJECT_HOMEPAGE_URL}"
+)
+target_sources(cli
+  PRIVATE
+    cli/app.cc
+    cli/explain.cc
+    cli/help.cc
+    cli/io.cc
+    cli/reduce.cc
+  PUBLIC
+    FILE_SET HEADERS
+    FILES
+      cli/commands.h
+      cli/help.h
+      cli/io.h
+)
+
+add_executable(sat3dm main.cc)
+target_link_libraries(sat3dm PRIVATE cli)
+
+include(GNUInstallDirs)
+install(TARGETS sat3dm)
