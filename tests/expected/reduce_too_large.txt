@@ -1,0 +1,13 @@
+exit=1
+3SAT: 3 variables, 8 clauses
+  c₁  u₁ ∨ u₂ ∨ u₃
+  c₂  u₁ ∨ u₂ ∨ ū₃
+  c₃  u₁ ∨ ū₂ ∨ u₃
+  c₄  u₁ ∨ ū₂ ∨ ū₃
+  c₅  ū₁ ∨ u₂ ∨ u₃
+  c₆  ū₁ ∨ u₂ ∨ ū₃
+  c₇  ū₁ ∨ ū₂ ∨ u₃
+  c₈  ū₁ ∨ ū₂ ∨ ū₃
+
+3DM: q = 2mn = 48, |M| = 2mn + 3m + 2m²n(n−1) = 48 + 24 + 768 = 840
+error: the 3DM instance exceeds a triple limit. The -max-triples value is 100. The program supports at most 4,294,967,295 triples. Increase -max-triples if the instance fits that limit.

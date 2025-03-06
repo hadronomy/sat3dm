@@ -1,0 +1,16 @@
+exit=0
+3SAT: 3 variables, 2 clauses
+  c₁  u₁ ∨ ū₂ ∨ u₃
+  c₂  ū₁ ∨ u₂ ∨ u₃
+
+3DM: q = 2mn = 12, |M| = 2mn + 3m + 2m²n(n−1) = 12 + 6 + 48 = 66
+
+Matching: 12 triples cover each of the 36 elements exactly once
+  u₁ = 1  T₁ᵗ  leaves free u₁[1] u₁[2]
+  u₂ = 1  T₂ᵗ  leaves free u₂[1] u₂[2]
+  u₃ = 1  T₃ᵗ  leaves free u₃[1] u₃[2]
+  c₁  covers u₁[1]
+  c₂  covers u₂[2]
+  g₁, g₂  cover u₁[2] u₂[1] u₃[1] u₃[2]
+
+satisfiable  u₁ = 1  u₂ = 1  u₃ = 1

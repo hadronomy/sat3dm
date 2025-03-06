@@ -1,0 +1,23 @@
+exit=0
+
+sat3dm 0.1.0
+Reduce 3SAT to three-dimensional matching (3DM). Run reduce -solve to search for a matching.
+
+Usage: sat3dm [OPTIONS] COMMAND
+
+OPTIONS
+-------
+  -help, --help    Show this help page
+
+COMMANDS
+--------
+  reduce     Reduce a 3SAT formula to three-dimensional matching (3DM)
+  explain    Explain a diagnostic code and how to correct the error
+
+EXAMPLES
+--------
+  $ sat3dm reduce -in examples/satisfiable.cnf
+  $ sat3dm reduce -in examples/satisfiable.cnf -solve
+  $ sat3dm explain E0005
+
+Project page: https://github.com/hadronomy/sat3dm

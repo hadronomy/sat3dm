@@ -1,0 +1,4 @@
+c (u1 or not u2 or u3) and (not u1 or u2 or u3)
+p cnf 3 2
+1 -2 3 0
+-1 2 3 0

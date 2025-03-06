@@ -1,0 +1,6 @@
+c A formula with one error of each kind that the parser finds in clauses.
+p cnf 3 4
+1 -2 3 0
+1 2 0
+1 -2 5 0
+2 -3 2 0

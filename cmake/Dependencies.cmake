@@ -13,6 +13,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(CLI11)
 
 if(BUILD_TESTING)
+  # Enable C here because only the CLI tests need reproc.
+  enable_language(C)
   FetchContent_Declare(
     Catch2
     URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.7.1.tar.gz
@@ -20,6 +22,15 @@ if(BUILD_TESTING)
     SYSTEM
     EXCLUDE_FROM_ALL
   )
-  FetchContent_MakeAvailable(Catch2)
+  set(REPROC++ ON)
+  set(REPROC_INSTALL OFF)
+  FetchContent_Declare(
+    reproc
+    URL https://github.com/DaanDeMeyer/reproc/archive/refs/tags/v14.2.5.tar.gz
+    URL_HASH SHA256=69467be0cfc80734b821c54ada263c8f1439f964314063f76b7cf256c3dc7ee8
+    SYSTEM
+    EXCLUDE_FROM_ALL
+  )
+  FetchContent_MakeAvailable(Catch2 reproc)
   list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
 endif()
