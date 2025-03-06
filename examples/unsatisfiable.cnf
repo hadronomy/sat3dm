@@ -1,0 +1,11 @@
+c Every clause of three literals over u1, u2, and u3. Each assignment makes
+c exactly one of them false, so no assignment satisfies all eight.
+p cnf 3 8
+1 2 3 0
+1 2 -3 0
+1 -2 3 0
+1 -2 -3 0
+-1 2 3 0
+-1 2 -3 0
+-1 -2 3 0
+-1 -2 -3 0

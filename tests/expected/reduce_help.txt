@@ -1,0 +1,26 @@
+exit=0
+
+sat3dm reduce 0.1.0
+Reduce a 3SAT formula to three-dimensional matching (3DM)
+
+Usage: sat3dm reduce -in FILE [OPTIONS]
+
+OPTIONS
+-------
+  -in FILE                  3SAT formula in DIMACS CNF  [required]
+  -solve                    Search for a matching and use it to find a satisfying assignment
+  -show gadgets|all|none    List T and C with a summary of G, list all triples, or omit the listing  [default: gadgets]
+  -limit N                  Maximum number of triples to show in each listing  [default: 200]
+  -max-triples N            Maximum number of triples in the instance  [default: 10000000]
+  -max-choices N            Maximum number of choices the search can try  [default: 10000000]
+  -out FILE                 Write the output to a file
+  -verbose                  Show each diagnostic in full when several share a code
+  -help, --help             Show this help page
+
+EXAMPLES
+--------
+  $ sat3dm reduce -in examples/satisfiable.cnf
+  $ sat3dm reduce -in examples/satisfiable.cnf -solve -show none
+  $ sat3dm reduce -in examples/unsatisfiable.cnf -solve
+
+Project page: https://github.com/hadronomy/sat3dm
