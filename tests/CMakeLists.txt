@@ -43,7 +43,9 @@ sat3dm_add_test_suite(presentation
 )
 
 sat3dm_add_test_suite(verification
-  SOURCES cli_tests.cc
+  SOURCES
+    cli_tests.cc
+    source_layout_tests.cc
   LIBRARIES test_support
 )
 add_dependencies(verification_tests sat3dm)
