@@ -22,6 +22,18 @@ run *ARGS:
     @just preset={{preset}} build -- --quiet
     @cd {{invocation_directory()}} && {{dir_path}}/build/{{preset}}/bin/sat3dm {{ARGS}}
 
+# Check the format, build the release preset, and run the tests.
+verify: format-check
+    cmake --workflow --preset release
+
+# Check the format, build with sanitizers, and run the tests.
+sanitize: format-check
+    cmake --workflow --preset sanitize
+
+# Check the format and run the lint workflow.
+lint: format-check
+    cmake --workflow --preset lint
+
 # Format the C++ files of the project.
 format:
     find src include tests -type f \( -name '*.h' -o -name '*.cc' \) -print0 | xargs -0 "${CLANG_FORMAT:-clang-format}" -i
@@ -33,3 +45,7 @@ format-check:
 # Remove the build files of the preset.
 clean:
     cmake --build --preset {{preset}} --target clean
+
+# Archive the files that the ignore list permits.
+tar:
+    cd .. && tar cvfz ./{{dir_name}}/{{dir_name}}.tar.gz --exclude-from={{dir_name}}/.gitignore --exclude=.git {{dir_name}}
