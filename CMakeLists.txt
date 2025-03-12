@@ -9,6 +9,8 @@ project(
 )
 
 option(BUILD_TESTING "Build the tests" ON)
+option(SAT3DM_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(SAT3DM_CLANG_TIDY "Run clang-tidy on the project sources while they compile" OFF)
 
 # Use C++23 for the dependencies too. Catch2 defines its printers for
 # std::string_view only when CMake builds it with C++17 or later.
@@ -21,6 +23,17 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
 
 include(cmake/CheckCompiler.cmake)
 
+# Instrument the dependencies too because they share standard library
+# containers with the project.
+if(SAT3DM_SANITIZE)
+  add_compile_options(
+    -fsanitize=address,undefined
+    -fno-sanitize-recover=all
+    -fno-omit-frame-pointer
+  )
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
 include(cmake/Dependencies.cmake)
 
 # Set directory options here so that they apply only to project targets.
@@ -31,6 +44,9 @@ add_compile_options(
   -Wpedantic
   $<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wdocumentation>
 )
+if(SAT3DM_CLANG_TIDY)
+  include(cmake/ClangTidy.cmake)
+endif()
 
 add_subdirectory(src)
 

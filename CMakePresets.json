@@ -32,6 +32,23 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
+    },
+    {
+      "name": "sanitize",
+      "displayName": "Debug with AddressSanitizer and UndefinedBehaviorSanitizer",
+      "inherits": "debug",
+      "cacheVariables": {
+        "SAT3DM_SANITIZE": true
+      }
+    },
+    {
+      "name": "lint",
+      "displayName": "Release with clang-tidy and warnings as errors",
+      "inherits": "release",
+      "cacheVariables": {
+        "SAT3DM_CLANG_TIDY": true,
+        "CMAKE_COMPILE_WARNING_AS_ERROR": true
+      }
     }
   ],
   "buildPresets": [
@@ -52,6 +69,16 @@
       "name": "debug",
       "inherits": "base",
       "configurePreset": "debug"
+    },
+    {
+      "name": "sanitize",
+      "inherits": "base",
+      "configurePreset": "sanitize"
+    },
+    {
+      "name": "lint",
+      "inherits": "base",
+      "configurePreset": "lint"
     }
   ],
   "testPresets": [
@@ -74,6 +101,16 @@
       "name": "debug",
       "inherits": "base",
       "configurePreset": "debug"
+    },
+    {
+      "name": "sanitize",
+      "inherits": "base",
+      "configurePreset": "sanitize"
+    },
+    {
+      "name": "lint",
+      "inherits": "base",
+      "configurePreset": "lint"
     }
   ],
   "workflowPresets": [
@@ -92,6 +129,42 @@
         {
           "type": "test",
           "name": "release"
+        }
+      ]
+    },
+    {
+      "name": "sanitize",
+      "displayName": "Build and test with sanitizers",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "sanitize"
+        },
+        {
+          "type": "build",
+          "name": "sanitize"
+        },
+        {
+          "type": "test",
+          "name": "sanitize"
+        }
+      ]
+    },
+    {
+      "name": "lint",
+      "displayName": "Build with clang-tidy and warnings as errors, then test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "lint"
+        },
+        {
+          "type": "build",
+          "name": "lint"
+        },
+        {
+          "type": "test",
+          "name": "lint"
         }
       ]
     }
