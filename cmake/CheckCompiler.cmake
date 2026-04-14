@@ -37,8 +37,9 @@ if(NOT SAT3DM_HAS_CXX23)
     "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION} lacks C++23 "
     "features that sat3dm uses, such as std::print, std::ranges::to, and "
     "std::views::zip.\n"
-    "These compilers work: GCC 14 or later and Clang 19 or later. To use one "
-    "of them, configure again, for example:\n"
+    "These compilers work: GCC 14 or later, Clang 19 or later, and Apple Clang "
+    "17 or later (Xcode 16.3 or later). To use one of them, configure again, "
+    "for example:\n"
     "  cmake --preset release --fresh -DCMAKE_CXX_COMPILER=g++-14"
   )
 endif()
