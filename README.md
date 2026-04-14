@@ -154,12 +154,20 @@ checks that the matching covers each element once. It then applies
 ## Requirements
 
 - CMake 3.28 or later and Ninja.
-- A C++23 compiler and standard library. Use GCC 14 or later, or Clang 19 or
-  later with a compatible standard library.
+- A C++23 compiler and standard library. Use GCC 14 or later, Clang 19 or
+  later with a compatible standard library, or Apple Clang 17 or later
+  (Xcode 16.3 or later).
 - An internet connection for the first configuration. CMake downloads CLI11,
   Catch2, and reproc and checks the hash of each archive.
 - clang-format and clang-tidy for code checks. These tools are optional for a
   release build.
+
+On macOS, install the command-line tools and use Homebrew for CMake and Ninja.
+
+```bash
+xcode-select --install
+brew install cmake ninja
+```
 
 Ubuntu 24.04 uses GCC 13 by default. Install GCC 14 and select it when you
 configure the build.
