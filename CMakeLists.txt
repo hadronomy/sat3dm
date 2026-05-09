@@ -11,6 +11,7 @@ project(
 option(BUILD_TESTING "Build the tests" ON)
 option(SAT3DM_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(SAT3DM_CLANG_TIDY "Run clang-tidy on the project sources while they compile" OFF)
+option(SAT3DM_DOCS "Build the API reference with Doxygen" OFF)
 
 # Use C++23 for the dependencies too. Catch2 defines its printers for
 # std::string_view only when CMake builds it with C++17 or later.
@@ -53,4 +54,8 @@ add_subdirectory(src)
 if(BUILD_TESTING)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(SAT3DM_DOCS)
+  include(cmake/Docs.cmake)
 endif()

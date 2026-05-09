@@ -159,8 +159,8 @@ checks that the matching covers each element once. It then applies
   (Xcode 16.3 or later).
 - An internet connection for the first configuration. CMake downloads CLI11,
   Catch2, and reproc and checks the hash of each archive.
-- clang-format and clang-tidy for code checks. These tools are optional for a
-  release build.
+- clang-format and clang-tidy for code checks. Doxygen 1.9.8 or later for the
+  API reference. These tools are optional for a release build.
 
 On macOS, install the command-line tools and use Homebrew for CMake and Ninja.
 
@@ -347,6 +347,10 @@ The project has three libraries and one executable.
 - The solver uses Algorithm X with dancing links. It stores the nodes in flat
   arrays. Each triple has three nodes, so the arrays need no spacers.
 
+The header comments use the Javadoc style of Doxygen. The API reference uses
+this README as its main page. Run `just docs` to build the reference and open
+`build/docs/html/index.html` to read it.
+
 ## Development
 
 Each CMake preset builds in a separate directory, `build/<preset>`.
@@ -356,11 +360,12 @@ Each CMake preset builds in a separate directory, `build/<preset>`.
 | `release` | Build with optimization. |
 | `debug` | Build with debug information. |
 | `sanitize` | Build with debug information, AddressSanitizer, and UndefinedBehaviorSanitizer. |
-| `lint` | Build in release mode with clang-tidy. Treat warnings as errors. |
+| `lint` | Build in release mode with clang-tidy. Build the API reference. Treat warnings as errors. |
+| `docs` | Build the API reference only. |
 
-Each preset compiles each header on its own. This checks that each header
-includes what it uses. A workflow preset configures the project, builds it,
-and runs its tests in one command.
+Each preset except `docs` compiles each header on its own. This checks that
+each header includes what it uses. A workflow preset configures the project,
+builds it, and runs its tests in one command.
 
 ```bash
 cmake --workflow --preset release
@@ -373,6 +378,7 @@ cmake --workflow --preset release
 | `just verify` | Check the format and run the `release` workflow. |
 | `just sanitize` | Check the format and run the `sanitize` workflow. |
 | `just lint` | Check the format and run the `lint` workflow. |
+| `just docs` | Build the API reference. |
 | `just format` | Format the C++ files with clang-format. |
 
 CTest runs each Catch2 test case as one test. Each test has the label of its

@@ -43,11 +43,22 @@
     },
     {
       "name": "lint",
-      "displayName": "Release with clang-tidy and warnings as errors",
+      "displayName": "Release with clang-tidy, the API reference, and warnings as errors",
       "inherits": "release",
       "cacheVariables": {
         "SAT3DM_CLANG_TIDY": true,
+        "SAT3DM_DOCS": true,
         "CMAKE_COMPILE_WARNING_AS_ERROR": true
+      }
+    },
+    {
+      "name": "docs",
+      "displayName": "The API reference only",
+      "inherits": "base",
+      "cacheVariables": {
+        "BUILD_TESTING": false,
+        "SAT3DM_DOCS": true,
+        "CMAKE_VERIFY_INTERFACE_HEADER_SETS": false
       }
     }
   ],
@@ -79,6 +90,13 @@
       "name": "lint",
       "inherits": "base",
       "configurePreset": "lint"
+    },
+    {
+      "name": "docs",
+      "configurePreset": "docs",
+      "targets": [
+        "docs"
+      ]
     }
   ],
   "testPresets": [
