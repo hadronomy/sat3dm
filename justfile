@@ -34,6 +34,11 @@ sanitize: format-check
 lint: format-check
     cmake --workflow --preset lint
 
+# Build the API reference in build/docs/html.
+docs:
+    cmake --preset docs
+    cmake --build --preset docs
+
 # Format the C++ files of the project.
 format:
     find src include tests -type f \( -name '*.h' -o -name '*.cc' \) -print0 | xargs -0 "${CLANG_FORMAT:-clang-format}" -i

@@ -49,12 +49,12 @@ jobs:
 
       # Install GCC 14 for the libstdc++ support that Clang needs for
       # std::print.
-      - name: Install LLVM 22 and GCC 14
+      - name: Install LLVM 22, GCC 14, and Doxygen
         run: |
           wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-22 main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
-          sudo apt-get install -y clang-22 clang-format-22 clang-tidy-22 g++-14
+          sudo apt-get install -y clang-22 clang-format-22 clang-tidy-22 g++-14 doxygen
           echo "/usr/lib/llvm-22/bin" >> "$GITHUB_PATH"
 
       - name: Check formatting
