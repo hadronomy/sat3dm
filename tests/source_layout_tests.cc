@@ -102,4 +102,25 @@ TEST_CASE(
   }
 }
 
+/**
+ * A backslash at the end of a line joins the next line to it, even inside a
+ * comment. A math row break `\\` there merges two lines of a doc comment, and
+ * clangd then shows the comment prefix of the second line in its hover. Doc
+ * comments put `\\` at the start of the next math row instead.
+ */
+TEST_CASE("Project sources have no line continuations", "[source][format]") {
+  for (const auto& path : SourceFiles()) {
+    CAPTURE(path);
+    std::istringstream input(
+        test_support::ReadFile(test_support::SourceRoot() / path)
+    );
+    std::size_t number = 0;
+    for (std::string line; std::getline(input, line);) {
+      ++number;
+      CAPTURE(number);
+      CHECK_FALSE(line.ends_with('\\'));
+    }
+  }
+}
+
 }  // namespace

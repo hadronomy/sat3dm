@@ -10,5 +10,9 @@ CMakeUserPresets.json
 # Files from editors and operating systems.
 .DS_Store
 .idea/
-.vscode/
 *.swp
+
+# Personal editor files. The shared Visual Studio Code settings stay.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

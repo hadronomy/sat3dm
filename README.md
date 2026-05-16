@@ -402,6 +402,14 @@ just test -R 'CLI output'
 To select a compiler or change other build options, add presets to
 `CMakeUserPresets.json`. Git ignores this file.
 
+The `.vscode` folder sets up Visual Studio Code with clangd, which reads the
+compile commands of the `release` preset. Build that preset first. Use clangd
+22 or later. Earlier versions show doc comments as plain text, without
+separate sections for parameters and return values.
+
+Doc comments write math in the same syntax as this README. GitHub renders it,
+Doxygen renders it with MathJax, and clangd shows each formula as code.
+
 ## References
 
 - M. R. Garey and D. S. Johnson. *Computers and Intractability: A Guide to the
