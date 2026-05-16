@@ -1,0 +1,12 @@
+{
+  "files.associations": {
+    "*.h": "cpp"
+  },
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": ["--query-driver=**/clang++*,**/g++*,**/c++*"],
+  "clangd.checkUpdates": true,
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.rulers": [80]
+  }
+}
