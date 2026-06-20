@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="52 -4 32 32" shape-rendering="crispEdges">
+  <style>
+    path { fill: #211E1E; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #F1ECEC; }
+    }
+  </style>
+  <path d="M76 0L76 24L60 24L60 20L72 20L72 12L64 12L64 8L72 8L72 4L60 4L60 0Z"/>
+</svg>

@@ -1,0 +1,1004 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap");
+
+/*
+  The sat3dm layer over Doxygen Awesome. The surfaces are neutral grays with
+  ink for emphasis, and state shows as ink, never as a hue. Color appears
+  only in code. The wordmark keeps the warm grays of the banner. Corners stay
+  small to echo the pixel grid of the wordmark.
+*/
+
+html {
+  --ink: #161616;
+  --text: #2b2b2b;
+  --muted: #646464;
+  --faint: #8f8f8f;
+  --paper: #fbfbfb;
+  --paper-sunk: #f3f3f3;
+  --rule: rgba(22, 22, 22, 0.1);
+  --wash: rgba(22, 22, 22, 0.045);
+  --line-number: #b3b3b3;
+  --code-plum: #8a3f6e;
+  --code-teal: #1f6f6a;
+  --code-moss: #4d6f22;
+  --code-blue: #2f5f8a;
+  --code-comment: #858585;
+  --warning: #f6f2e1;
+  --warning-edge: #a08a2e;
+  --warning-text: #4a3f0e;
+  --bug: #f7e8ea;
+  --bug-edge: #b4333c;
+  --bug-text: #5a1820;
+  --invariant: #edf1ea;
+  --invariant-edge: #5f7a52;
+  --invariant-text: #2c3d24;
+  --lift: 0 1px 2px rgba(22, 22, 22, 0.06), 0 12px 28px -14px rgba(22, 22, 22, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --ink: #f5f5f5;
+    --text: #d6d6d6;
+    --muted: #a0a0a0;
+    --faint: #787878;
+    --paper: #141414;
+    --paper-sunk: #1b1b1b;
+    --rule: rgba(245, 245, 245, 0.09);
+    --wash: rgba(245, 245, 245, 0.05);
+    --line-number: #575757;
+    --code-plum: #d69ac4;
+    --code-teal: #7cc0b8;
+    --code-moss: #a9c77f;
+    --code-blue: #8fb4d9;
+    --code-comment: #828282;
+    --warning: #24220f;
+    --warning-edge: #c9b35a;
+    --warning-text: #e8dcac;
+    --bug: #2a171a;
+    --bug-edge: #ee7f86;
+    --bug-text: #f3c4c8;
+    --invariant: #1e231b;
+    --invariant-edge: #8fae80;
+    --invariant-text: #d3e3c9;
+    --lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/*
+  Doxygen Awesome sets its dark scheme on html:not(.light-mode). This rule
+  uses the same selector and loads later, so it wins in both schemes.
+*/
+html:not(.light-mode) {
+  --primary-color: var(--ink);
+  --primary-dark-color: var(--ink);
+  --primary-light-color: var(--faint);
+  --on-primary-color: var(--paper);
+  --link-color: var(--ink);
+
+  --page-background-color: var(--paper);
+  --page-foreground-color: var(--text);
+  --page-secondary-foreground-color: var(--muted);
+  --separator-color: var(--rule);
+  --side-nav-background: var(--paper);
+  --side-nav-foreground: var(--muted);
+  --menu-selected-background: var(--wash);
+  --tablehead-background: var(--paper-sunk);
+  --blockquote-background: var(--paper-sunk);
+  --blockquote-foreground: var(--muted);
+  --odd-color: var(--wash);
+  --box-shadow: var(--lift);
+
+  --code-background: var(--wash);
+  --section-code-background: var(--wash);
+  --section-code-border: var(--rule);
+  --fragment-background: var(--paper-sunk);
+  --fragment-foreground: var(--text);
+  --fragment-keyword: var(--code-plum);
+  --fragment-keywordtype: var(--code-teal);
+  --fragment-keywordflow: var(--code-plum);
+  --fragment-token: var(--code-moss);
+  --fragment-comment: var(--code-comment);
+  --fragment-link: var(--ink);
+  --fragment-preprocessor: var(--code-blue);
+  --fragment-linenumber-color: var(--line-number);
+  --fragment-linenumber-background: transparent;
+  --fragment-linenumber-border: var(--rule);
+
+  --note-color: var(--wash);
+  --note-color-dark: var(--muted);
+  --note-color-darker: var(--ink);
+  --warning-color: var(--warning);
+  --warning-color-dark: var(--warning-edge);
+  --warning-color-darker: var(--warning-text);
+  --bug-color: var(--bug);
+  --bug-color-dark: var(--bug-edge);
+  --bug-color-darker: var(--bug-text);
+  --invariant-color: var(--invariant);
+  --invariant-color-dark: var(--invariant-edge);
+  --invariant-color-darker: var(--invariant-text);
+  --deprecated-color: var(--wash);
+  --deprecated-color-dark: var(--faint);
+  --deprecated-color-darker: var(--muted);
+  --todo-color: var(--wash);
+  --todo-color-dark: var(--faint);
+  --todo-color-darker: var(--muted);
+
+  --font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-monospace: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --page-font-size: 15px;
+  --navigation-font-size: 14px;
+  --toc-font-size: 13px;
+  --code-font-size: 13.5px;
+  --title-font-size: 20px;
+  --content-line-height: 26px;
+  --content-maxwidth: 960px;
+
+  --border-radius-small: 3px;
+  --border-radius-medium: 4px;
+  --border-radius-large: 6px;
+  --searchbar-border-radius: var(--border-radius-medium);
+
+  /* Must match TREEVIEW_WIDTH in cmake/Docs.cmake. */
+  --side-nav-fixed-width: 300px;
+  --top-height: 166px;
+}
+
+html {
+  background-color: var(--paper);
+}
+
+/*
+  The parser stops at scripts in the body just after the header, and the
+  browser paints what it has. The content waits for the footer, so it shows
+  once, whole, below a header that looks the same on every page. Over HTTP,
+  where the browser keeps the old page until the new one paints, a click
+  swaps one complete page for another. The animation shows content without a
+  footer after half a second.
+*/
+body:not(:has(#nav-path)) #doc-content {
+  visibility: hidden;
+  animation: reveal 0s 0.5s forwards;
+}
+
+/*
+  navtree.js builds the tree in steps after load: the top level, the open
+  branches, then the current row. The tree shows once, in its final state,
+  or after 0.3s on a page that the tree does not list.
+*/
+#nav-tree-contents:not(:has(#selected)) {
+  visibility: hidden;
+  animation: reveal 0s 0.3s forwards;
+}
+
+/*
+  Over HTTP, as on GitHub Pages, a click crossfades between the two pages.
+  The fade covers the frames in which the tree and the formulas finish.
+  Browsers skip it for local files.
+*/
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The wordmark carries the name, so the title row keeps only the version. */
+
+#titlearea {
+  padding: 26px 16px 14px;
+}
+
+#titlearea table,
+#titlearea tbody {
+  display: block;
+}
+
+#projectrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 10px;
+}
+
+#projectlogo,
+#projectalign {
+  display: contents;
+}
+
+#projectlogo img {
+  display: block;
+  height: 24px;
+  max-height: none;
+  margin: 0;
+}
+
+#projectname {
+  font-size: 0;
+  line-height: 1;
+}
+
+#projectnumber {
+  font-family: var(--font-family-monospace);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+}
+
+#projectbrief {
+  flex-basis: 100%;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/*
+  Navigation. The current row is ink on a wash, marked by one cell of the
+  wordmark grid. The marker sits in a fixed gutter at the sidebar edge,
+  where the expand arrows of nested rows never reach.
+*/
+
+#nav-tree .selected {
+  background-color: var(--wash);
+  color: var(--ink) !important;
+}
+
+#nav-tree .selected::after {
+  top: 50%;
+  bottom: auto;
+  left: 6px;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+#nav-tree,
+#side-nav,
+#page-nav {
+  border: none;
+}
+
+#nav-tree .selected a {
+  color: var(--ink) !important;
+}
+
+#nav-tree a:hover {
+  color: var(--ink) !important;
+}
+
+/*
+  A click on an arrow grows the branch over 200ms. People open branches
+  often, so an open branch shows at full height at once. Doxygen 1.10 and
+  later mark open branches with .opened, so the collapse keeps its motion.
+*/
+#nav-tree li:has(> .item .opened) > ul {
+  height: auto !important;
+  transition: none !important;
+}
+
+/*
+  After the rebuild, Doxygen scrolls the tree to center the current row, from
+  the row's offsetTop. With each item positioned, that offset is the row's
+  place in its own item, so the target clamps to 0 and the tree holds still.
+  In a window at least 830px tall, every current row of this tree sits on the
+  first screen. Below that, the last classes of reduce need a scroll.
+*/
+#nav-tree li {
+  position: relative;
+}
+
+/*
+  The sidebar-only layout sizes these boxes for its own sidebar width. These
+  rules line them up with the 16px gutter of this one.
+*/
+@media screen and (min-width: 768px) {
+  #MSearchBox {
+    width: calc(var(--side-nav-fixed-width) - 32px);
+    margin-left: 6px;
+  }
+
+  #MSearchField {
+    width: calc(var(--side-nav-fixed-width) - 32px - 65px);
+  }
+
+  #doc-content {
+    padding-top: 28px;
+  }
+
+  #nav-sync {
+    left: calc(var(--side-nav-fixed-width) - 44px);
+  }
+}
+
+/* Content */
+
+.title,
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.headertitle .title {
+  font-weight: 650;
+}
+
+.textblock a,
+.memdoc p a,
+dl.section a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.textblock a:hover,
+.memdoc p a:hover,
+dl.section a:hover {
+  text-decoration-color: var(--ink);
+}
+
+div.fragment,
+pre.fragment {
+  box-shadow: inset 0 0 0 1px var(--rule);
+  border: none;
+}
+
+code {
+  border-radius: var(--border-radius-small);
+}
+
+/*
+  Code. The same five tones color the C++ listings, the shell blocks that
+  cmake/DoxygenFilter.cmake marks up, and the output images in the README.
+*/
+
+div.fragment span.charliteral {
+  color: var(--fragment-token);
+}
+
+div.fragment a.code,
+div.fragment a.code:visited {
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+div.fragment a.code:hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+div.fragment span.lineno,
+div.fragment span.lineno a,
+div.fragment span.lineno a:visited {
+  color: var(--line-number) !important;
+  font-weight: inherit;
+}
+
+div.fragment span.lineno a:hover {
+  color: var(--ink) !important;
+}
+
+/* codefolding.js draws the rail of each fold as an inline gray gradient. */
+div.fragment span.lineno[style*="linear-gradient"] {
+  background-image: linear-gradient(var(--rule), var(--rule)) !important;
+}
+
+span.fold.plus,
+span.fold.minus {
+  width: 9px;
+  height: 9px;
+  background-color: var(--fragment-background);
+  border: 1px solid var(--line-number);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+span.fold.plus::before,
+span.fold.minus::before,
+span.fold.plus::after {
+  background-color: var(--muted);
+}
+
+span.fold.plus::before {
+  width: 1px;
+  height: 5px;
+  top: 2px;
+  left: 4px;
+}
+
+span.fold.plus::after,
+span.fold.minus::before {
+  width: 5px;
+  height: 1px;
+  top: 4px;
+  left: 2px;
+}
+
+span.fold.plus:hover,
+span.fold.minus:hover {
+  border-color: var(--muted);
+}
+
+/*
+  Doxygen marks the target of a jump with a cyan glow, then removes it. A
+  wash of ink says the same thing in the palette.
+*/
+div.line.glow,
+.memberdecls td.glow,
+.fieldtable tr.glow {
+  background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: none;
+}
+
+.memitem.glow {
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+h1.glow,
+h2.glow,
+h3.glow,
+h4.glow,
+h5.glow,
+h6.glow {
+  text-shadow: none;
+}
+
+/*
+  The copy button of Doxygen 1.10 and later. Its icon paths carry their own
+  fill, so the rules color the paths.
+*/
+div.fragment .clipboard {
+  display: flex;
+  top: 7px;
+  right: 7px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--border-radius-medium);
+}
+
+div.fragment .clipboard svg {
+  width: 15px;
+  height: 15px;
+}
+
+div.fragment .clipboard svg path {
+  fill: var(--muted);
+}
+
+.fragment:hover .clipboard {
+  opacity: 1;
+}
+
+div.fragment .clipboard:hover,
+div.fragment .clipboard.success {
+  background-color: var(--wash);
+}
+
+div.fragment .clipboard:hover svg path {
+  fill: var(--ink);
+}
+
+div.fragment .clipboard.success svg path {
+  fill: var(--code-moss);
+}
+
+/* The README output images come in two variants, one for each scheme. */
+.dark-only {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .light-only {
+    display: none;
+  }
+
+  .dark-only {
+    display: inline;
+  }
+}
+
+div.memitem {
+  box-shadow: inset 0 0 0 1px var(--rule);
+  border: none;
+}
+
+#nav-path ul {
+  border-top: 1px solid var(--rule);
+}
+
+#nav-path .footer {
+  color: var(--faint);
+}
+
+#nav-path img.footer {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* Member blocks: the anchor reads as a plain #, and labels sit back in tone. */
+
+h2.memtitle > span.permalink > a {
+  font-size: 0;
+  margin-top: 0;
+  vertical-align: baseline;
+}
+
+h2.memtitle > span.permalink > a::before {
+  content: "#";
+  font-family: var(--font-family-monospace);
+  font-size: 15px;
+  margin-right: 8px;
+  color: var(--faint);
+}
+
+h2.memtitle > span.permalink > a:hover::before {
+  color: var(--ink);
+}
+
+span.mlabel {
+  background: var(--wash);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  border-radius: var(--border-radius-small);
+  padding: 2px 7px;
+  font-family: var(--font-family-monospace);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+/* Reference pages: no frames or full-width rules. Space and type set the structure. */
+
+div.header {
+  border-bottom: none;
+}
+
+div.header .summary a {
+  color: var(--muted) !important;
+  font-weight: 450;
+}
+
+div.header .title {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+td h2.groupheader,
+h2.groupheader {
+  box-shadow: none;
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 40px;
+}
+
+/*
+  About 72 characters of body text. Code blocks in prose share the edge, and
+  the source listings keep the full width.
+*/
+div.contents p,
+div.contents li,
+div.textblock div.fragment,
+div.memdoc div.fragment {
+  box-sizing: border-box;
+  max-width: 44rem;
+}
+
+/*
+  The member summary: rows split by hairlines, as in a parameter list.
+  Doxygen Awesome styles the first row of each group with long selectors, so
+  these rules start from #doc-content to outrank them.
+*/
+
+#doc-content table.memberdecls td.memItemLeft,
+#doc-content table.memberdecls td.memItemRight,
+#doc-content table.memberdecls td.memTemplItemLeft,
+#doc-content table.memberdecls td.memTemplItemRight,
+#doc-content table.memberdecls td.mdescLeft,
+#doc-content table.memberdecls td.mdescRight {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  box-shadow: inset 0 -1px var(--rule);
+}
+
+#doc-content table.memberdecls tr[class^="memitem"]:has(+ tr[class^="memdesc"]) td {
+  box-shadow: none;
+  padding-bottom: 0;
+}
+
+table.memberdecls td.mdescLeft,
+table.memberdecls td.mdescRight {
+  padding-top: 2px;
+  color: var(--muted);
+}
+
+#doc-content table.memberdecls td.memItemLeft,
+#doc-content table.memberdecls td.memTemplItemLeft {
+  color: var(--muted);
+}
+
+@media screen and (min-width: 768px) {
+  #doc-content table.memberdecls td.memItemLeft,
+  #doc-content table.memberdecls td.memTemplItemLeft {
+    padding-left: 0;
+  }
+}
+
+/* On a phone each row stacks into two cells, so only the second one ends it. */
+@media screen and (max-width: 767px) {
+  #doc-content table.memberdecls td.memItemLeft,
+  #doc-content table.memberdecls td.memTemplItemLeft,
+  #doc-content table.memberdecls td.mdescLeft {
+    box-shadow: none;
+    padding-bottom: 0;
+  }
+
+  #doc-content table.memberdecls td.memItemRight,
+  #doc-content table.memberdecls td.memTemplItemRight {
+    padding-top: 2px;
+  }
+}
+
+table.memberdecls td.memItemRight a.el {
+  font-weight: 600;
+}
+
+table.memberdecls .memSeparator {
+  display: none;
+}
+
+/* Member documentation: a signature block, then plain prose. */
+
+h2.memtitle,
+h2.memtitle::after,
+div.memitem,
+div.memdoc {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+h2.memtitle::after {
+  display: none;
+}
+
+h2.memtitle {
+  float: none;
+  padding: 0;
+  margin: 48px 0 12px;
+  font-size: 17px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+div.memitem {
+  border-radius: 0;
+  overflow: visible;
+}
+
+div.memproto {
+  background: var(--paper-sunk);
+  border: none;
+  border-radius: var(--border-radius-large);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  padding: 12px 16px;
+  margin-bottom: 0;
+}
+
+a:target + h2.memtitle + div.memitem div.memproto {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+div.memdoc {
+  padding: 14px 0 0;
+}
+
+/* The outline: a hairline track, with ink over the sections in view. */
+
+#page-nav ul.page-outline {
+  box-shadow: inset 1px 0 var(--rule);
+}
+
+#page-nav ul.page-outline .vis {
+  background: transparent;
+}
+
+#page-nav ul.page-outline .vis::after {
+  width: 1px;
+  background: var(--ink);
+  border-radius: 0;
+}
+
+/*
+  Scroll fades on the side panels. Each edge fades only while content hides
+  behind it, and the fade sizes follow the scroll position. Older Doxygen
+  puts the tree sync button inside the tree, where the fade would hide it,
+  so that tree keeps hard edges.
+*/
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-start {
+  from {
+    --fade-start: 0px;
+  }
+  to {
+    --fade-start: 2.5rem;
+  }
+}
+
+@keyframes fade-end {
+  from {
+    --fade-end: 2.5rem;
+  }
+  to {
+    --fade-end: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  #nav-tree:not(:has(#nav-sync)),
+  #page-nav-contents {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black var(--fade-start),
+      black calc(100% - var(--fade-end)),
+      transparent
+    );
+    animation:
+      fade-start 1ms linear both,
+      fade-end 1ms linear both;
+    animation-range:
+      0 3rem,
+      calc(100% - 3rem) 100%;
+    animation-timeline: scroll(self y);
+  }
+}
+
+/*
+  Index pages: the namespace, class, and file lists, the class index, and
+  the member index. They use the same hairline rows as the member summary.
+*/
+
+div.directory {
+  border: none;
+}
+
+table.directory tr.even,
+table.directory tr.odd {
+  background: transparent;
+}
+
+#doc-content table.directory td.entry,
+#doc-content table.directory td.desc {
+  padding: 7px 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 -1px var(--rule);
+}
+
+#doc-content table.directory td.entry {
+  padding-right: 32px;
+  white-space: nowrap;
+}
+
+table.directory td.desc {
+  color: var(--muted);
+}
+
+/* The kind of each entry, N or C, reads as a quiet type tag, not a tile. */
+.icona {
+  margin: 0 8px 0 0;
+}
+
+.icon {
+  background: none;
+  color: var(--faint);
+  font-family: var(--font-family-monospace);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0;
+  transform: none;
+  width: auto;
+}
+
+.icondoc,
+.iconfopen,
+.iconfclosed {
+  opacity: 0.45;
+}
+
+/*
+  The alphabet bar. Doxygen 1.18 draws the separators with CSS and older
+  versions write them as text, so the bar hides both and spaces the letters.
+*/
+div.qindex {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 8px 0 24px;
+  text-align: left;
+  font-size: 0;
+  color: transparent;
+}
+
+div.alphasepar {
+  display: none;
+}
+
+#doc-content a.qindex {
+  display: inline-block;
+  margin-right: 14px;
+  font-family: var(--font-family-monospace);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted) !important;
+}
+
+#doc-content a.qindex:hover {
+  color: var(--ink) !important;
+}
+
+/* The class index: each letter heads its own group, with names in columns. */
+.classindex dl.odd,
+.classindex dl.even {
+  background: transparent;
+  border-radius: 0;
+}
+
+.classindex dl {
+  column-count: 3;
+  column-gap: 24px;
+  padding: 20px 0;
+  margin: 0;
+  box-shadow: inset 0 -1px var(--rule);
+}
+
+.classindex dt {
+  column-span: all;
+  margin-bottom: 8px;
+  font-family: var(--font-family-monospace);
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.classindex dd {
+  display: block;
+  width: auto;
+  margin: 0;
+  line-height: 26px;
+  color: var(--faint);
+}
+
+#doc-content .classindex dd a.el ~ a.el {
+  color: var(--muted) !important;
+  font-weight: 400;
+}
+
+@media screen and (max-width: 767px) {
+  .classindex dl {
+    column-count: 1;
+  }
+}
+
+/* The member index: a small letter over each group, and no bullets. */
+h3.doxsection,
+div.contents h3:has(> a[id^="index_"]) {
+  margin: 28px 0 6px;
+  font-family: var(--font-family-monospace);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--faint);
+  letter-spacing: 0;
+}
+
+h3.doxsection + ul,
+div.contents h3:has(> a[id^="index_"]) + ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#doc-content table.directory .icondoc {
+  height: auto;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
+table.directory td.entry b {
+  font-weight: 500;
+}
+
+/* Doxygen 1.9 draws folder icons, expand arrows, and detail levels here. */
+.icondoc,
+.iconfopen,
+.iconfclosed {
+  filter: grayscale(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light-mode) .icondoc,
+  html:not(.light-mode) .iconfopen,
+  html:not(.light-mode) .iconfclosed {
+    filter: grayscale(1) invert(1);
+  }
+}
+
+table.directory span.arrow {
+  color: var(--faint);
+}
+
+div.levels {
+  font-family: var(--font-family-monospace);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+#doc-content div.levels span {
+  margin: 0 2px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#doc-content div.levels span:hover {
+  color: var(--ink);
+}
+
+/*
+  On a phone the description column gives up its minimum width and wraps,
+  and the list keeps the page gutter.
+*/
+@media screen and (max-width: 767px) {
+  div.directory {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  #doc-content table.directory td.entry {
+    padding-right: 16px;
+  }
+
+  #doc-content table.directory td.desc {
+    min-width: 0;
+  }
+}

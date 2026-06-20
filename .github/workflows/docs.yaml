@@ -1,0 +1,59 @@
+name: Docs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A new push waits for the deployment in progress instead of cutting it off.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the API reference
+    runs-on: ubuntu-24.04
+    env:
+      CC: gcc-14
+      CXX: g++-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CMake and Ninja
+        uses: lukka/get-cmake@v4.3.1
+
+      # The theme targets the code folding, copy buttons, and tree marks of
+      # current Doxygen releases. Ubuntu 24.04 ships 1.9.8, which the lint job
+      # keeps working.
+      - name: Install Doxygen 1.17.0
+        run: |
+          archive=doxygen-1.17.0.linux.bin.tar.gz
+          wget -q "https://github.com/doxygen/doxygen/releases/download/Release_1_17_0/$archive"
+          echo "75419ef4f446fc1c24ef12514b574e66e898ee6f527c6ae2ad84f91a905823c2  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/doxygen-1.17.0/bin" >> "$GITHUB_PATH"
+
+      - name: Build the reference
+        run: |
+          cmake --preset docs
+          cmake --build --preset docs
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/docs/html
+
+  deploy:
+    name: Publish the reference on GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
