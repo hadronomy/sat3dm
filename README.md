@@ -1,4 +1,34 @@
-# sat3dm
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg" />
+    <img src=".github/assets/banner-light.svg" alt="sat3dm: reduce 3SAT to three-dimensional matching" width="100%" />
+  </picture>
+  <p></p>
+  <a href="https://github.com/hadronomy/sat3dm/blob/main/LICENSE">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/license/hadronomy/sat3dm.svg?mode=dark" />
+      <img alt="MIT License" src="https://shieldcn.dev/github/license/hadronomy/sat3dm.svg?mode=light" />
+    </picture>
+  </a>
+  <a href="https://github.com/hadronomy/sat3dm/stargazers">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/stars/hadronomy/sat3dm.svg?mode=dark" />
+      <img alt="GitHub stars" src="https://shieldcn.dev/github/stars/hadronomy/sat3dm.svg?mode=light" />
+    </picture>
+  </a>
+  <p></p>
+  <p align="center">
+    <strong>Reduce 3SAT to three-dimensional matching, and solve the result.</strong><br />
+    <sub>The construction of Garey and Johnson in C++23, with an exact solver and a check of every answer.</sub>
+  </p>
+  <p></p>
+  <a href="#the-reduction">Reduction</a> •
+  <a href="#build">Build</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#development">Development</a> •
+  <a href="#references">References</a>
+  <hr />
+</div>
 
 `sat3dm` uses the construction of Garey and Johnson to reduce 3SAT to
 three-dimensional matching (3DM). It reads a formula in DIMACS CNF, a text

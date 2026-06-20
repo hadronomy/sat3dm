@@ -16,6 +16,16 @@ string(REGEX REPLACE "\\$`([^`]*)`\\$" "@f$\\1@f$" text "${text}")
 string(REGEX REPLACE "```math\n([^`]*)```" "@f[\n\\1@f]" text "${text}")
 if(path MATCHES "\\.md$")
   string(REGEX REPLACE "\\]\\(([^):#]+)\\)" "](${HOMEPAGE}/blob/main/\\1)" text "${text}")
+  # The README opens with a header for GitHub: a banner that swaps with the
+  # theme through <picture>, badges, and links to GitHub heading anchors.
+  # Doxygen supports none of these, and its page has its own title, so the
+  # filter drops the header.
+  if(text MATCHES "^<div align=\"center\">")
+    string(FIND "${text}" "</div>\n" end)
+    math(EXPR end "${end} + 7")
+    string(SUBSTRING "${text}" ${end} -1 text)
+    string(REGEX REPLACE "^\n+" "" text "${text}")
+  endif()
 endif()
 # Doxygen reads the filtered text from a pipe, and script mode has no other way
 # to write to standard output.
