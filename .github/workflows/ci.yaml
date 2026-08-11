@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install CMake and Ninja
-        uses: lukka/get-cmake@v4.3.1
+        uses: lukka/get-cmake@v4.4.1
 
       - name: Install and select GCC 14
         if: runner.os == 'Linux'
@@ -39,23 +39,23 @@ jobs:
     name: Check formatting and run the lint workflow
     runs-on: ubuntu-24.04
     env:
-      CC: clang-22
-      CXX: clang++-22
+      CC: clang-23
+      CXX: clang++-23
     steps:
       - uses: actions/checkout@v4
 
       - name: Install CMake and Ninja
-        uses: lukka/get-cmake@v4.3.1
+        uses: lukka/get-cmake@v4.4.1
 
       # Install GCC 14 for the libstdc++ support that Clang needs for
       # std::print.
-      - name: Install LLVM 22, GCC 14, and Doxygen
+      - name: Install LLVM 23, GCC 14, and Doxygen
         run: |
           wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
-          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-22 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-23 main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
-          sudo apt-get install -y clang-22 clang-format-22 clang-tidy-22 g++-14 doxygen
-          echo "/usr/lib/llvm-22/bin" >> "$GITHUB_PATH"
+          sudo apt-get install -y clang-23 clang-format-23 clang-tidy-23 g++-14 doxygen
+          echo "/usr/lib/llvm-23/bin" >> "$GITHUB_PATH"
 
       - name: Check formatting
         run: |

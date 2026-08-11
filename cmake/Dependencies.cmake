@@ -5,8 +5,8 @@ include(FetchContent)
 
 FetchContent_Declare(
   CLI11
-  URL https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.5.0.tar.gz
-  URL_HASH SHA256=17e02b4cddc2fa348e5dbdbb582c59a3486fa2b2433e70a0c3bacb871334fd55
+  URL https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.7.2.tar.gz
+  URL_HASH SHA256=46eef3101da70852ec7af026e09d485ccee81813331c8c6052d39344443b83da
   SYSTEM
   EXCLUDE_FROM_ALL
 )
@@ -17,8 +17,8 @@ if(BUILD_TESTING)
   enable_language(C)
   FetchContent_Declare(
     Catch2
-    URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.7.1.tar.gz
-    URL_HASH SHA256=c991b247a1a0d7bb9c39aa35faf0fe9e19764213f28ffba3109388e62ee0269c
+    URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.15.2.tar.gz
+    URL_HASH SHA256=acfae120892c2b67a74142d36d060c0caa96f1c3aaa8aabd96e19961163d0420
     SYSTEM
     EXCLUDE_FROM_ALL
   )
@@ -26,8 +26,8 @@ if(BUILD_TESTING)
   set(REPROC_INSTALL OFF)
   FetchContent_Declare(
     reproc
-    URL https://github.com/DaanDeMeyer/reproc/archive/refs/tags/v14.2.5.tar.gz
-    URL_HASH SHA256=69467be0cfc80734b821c54ada263c8f1439f964314063f76b7cf256c3dc7ee8
+    URL https://github.com/DaanDeMeyer/reproc/archive/refs/tags/v14.2.7.tar.gz
+    URL_HASH SHA256=77914ba566356d86986db240ecdb1762dfdd55bb1e8e127d016d9c5c4c9300e8
     SYSTEM
     EXCLUDE_FROM_ALL
   )
