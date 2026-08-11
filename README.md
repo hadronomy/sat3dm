@@ -92,7 +92,7 @@ made that choice of values possible.
 
 Use CMake 3.28 or later, Ninja, and a compiler with a C++23 standard
 library. The project tests GCC 14 on Ubuntu 24.04 and Apple Clang 17
-on macOS. Its lint job uses Clang 22 with the libstdc++ of GCC 14. CMake tests the
+on macOS. Its lint job uses Clang 23 with libc++ 23. CMake tests the
 required language and library features when it configures the build.
 See the [compiler check](cmake/CheckCompiler.cmake).
 

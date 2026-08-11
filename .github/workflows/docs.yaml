@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install CMake and Ninja
-        uses: lukka/get-cmake@v4.3.1
+        uses: lukka/get-cmake@v4.4.1
 
       # The theme targets the code folding, copy buttons, and tree marks of
       # current Doxygen releases. Ubuntu 24.04 ships 1.9.8, which the lint job
